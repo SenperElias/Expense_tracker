@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Spending by Category</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="page">
+        <div class="topbar">
+            <div>
+                <span class="eyebrow">Personal Finance</span>
+                <h1>View Spending by Category</h1>
+            </div>
+        </div>
+
+        <nav class="tabs">
+            <a href="/">All Expenses</a>
+            <a href="/add">Add Expense</a>
+            <a href="/category">By Category</a>
+        </nav>
+
+        <div class="card">
+            <form method="POST">
+                <div class="field">
+                    <label for="category">Category</label>
+                    <input type="text" id="category" name="category" placeholder="e.g. Food">
+                </div>
+                <button type="submit">Search</button>
+            </form>
+
+            {% if search_category is not none %}
+            {% if found %}
+            <div class="result-box">Total for {{ search_category }}: {{ total }}</div>
+            {% else %}
+            <div class="result-box not-found">No expenses found in that category.</div>
+            {% endif %}
+            {% endif %}
+        </div>
+
+        <a class="back-link" href="/">&larr; Back to expenses</a>
+    </div>
+</body>
+
+</html>

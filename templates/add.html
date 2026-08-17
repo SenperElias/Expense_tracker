@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Add Expense</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="page">
+        <div class="topbar">
+            <div>
+                <span class="eyebrow">Personal Finance</span>
+                <h1>Add an Expense</h1>
+            </div>
+        </div>
+
+        <nav class="tabs">
+            <a href="/">All Expenses</a>
+            <a href="/add">Add Expense</a>
+            <a href="/category">By Category</a>
+        </nav>
+
+        <div class="card">
+            <form method="POST">
+                <div class="field">
+                    <label for="amount">Amount</label>
+                    <input type="text" id="amount" name="amount" placeholder="e.g. 45.50">
+                </div>
+                <div class="field">
+                    <label for="category">Category</label>
+                    <input type="text" id="category" name="category" placeholder="e.g. Food">
+                </div>
+                <div class="field">
+                    <label for="note">Note</label>
+                    <input type="text" id="note" name="note" placeholder="e.g. Lunch at cafe">
+                </div>
+                <button type="submit">Add Expense</button>
+            </form>
+        </div>
+
+        <a class="back-link" href="/">&larr; Back to expenses</a>
+    </div>
+</body>
+
+</html>

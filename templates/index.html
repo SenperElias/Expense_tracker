@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="page">
+        <div class="topbar">
+            <div>
+                <span class="eyebrow">Personal Finance</span>
+                <h1>My Expenses</h1>
+            </div>
+        </div>
+
+        <nav class="tabs">
+            <a href="/">All Expenses</a>
+            <a href="/add">Add Expense</a>
+            <a href="/category">By Category</a>
+        </nav>
+
+        <div class="summary">
+            <span class="label">Total spending</span>
+            <span class="amount">{{ total }}</span>
+        </div>
+
+        {% if expenses|length == 0 %}
+        <div class="empty-state">
+            No expenses recorded yet. <a href="/add" class="back-link">Add your first one</a>.
+        </div>
+        {% else %}
+        <ul class="expense-list">
+            {% for expense in expenses %}
+            <li class="expense-item">
+                <div class="details">
+                    <span class="amount">{{ expense.amount }}</span>
+                    <span class="meta">
+                        <span class="category-badge">{{ expense.category }}</span>
+                        {{ expense.note }}
+                    </span>
+                </div>
+                <a class="delete-link" href="/delete/{{ loop.index0 }}">Delete</a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+</body>
+
+</html>
